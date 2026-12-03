@@ -177,40 +177,23 @@ Widget build(BuildContext context) {
                 )
               ),
             ),
-          onPressed:(){
+          onPressed:() async{ 
             decrement();
             _btn2Change();
             _brd2Change();
 
-          if(count == 0){
-            showDialog(
-              context:context,
+            if(count == 0){
+              final reset = await Navigator.of(context).push(
+                MaterialPageRoute(builder: (context) => const TimeUpPage(),
+                ),
+              );
 
-              builder : (BuildContext dialogContext){
-                return AlertDialog(
-                  title: const Text("Confirm Action"),
-                  content: const Text("Are you sure you want to proceed?"),
-                  actions:[
-              
-                    ElevatedButton(
-                      onPressed: (){},
-                      child: Text("Time up"),
-                    ),
-                    ElevatedButton(
-                      onPressed: (){
-                        setState((){
-                          count = 30;
-                        });
-                        Navigator.of(dialogContext).pop();
-
-                      },
-                      child: const Text("Reset"),
-                    ),
-                  ],
-                );
+              if(reset == true){
+                setState((){
+                 count = 30;
+                });
               }
-            );
-          }
+            }
           },
            child: Text("-"),
           ),
@@ -259,4 +242,49 @@ Widget build(BuildContext context) {
 
 
 }
+}
+
+
+class TimeUpPage extends StatelessWidget{
+  const TimeUpPage({super.key});
+
+  @override
+
+  Widget build(BuildContext context){
+    return Scaffold(
+      appBar: AppBar(title: const Text("Timeup Page")),
+      body: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const Text("count reached 0",style: TextStyle(fontSize: 28)),
+        const SizedBox(height: 20,),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            shape: RoundedRectangleBorder(
+              side: BorderSide(
+                color: Colors.black,
+                width: 2,
+              ),
+            ),
+          ),
+          onPressed: (){}, child: Text("Time up")),
+
+        ElevatedButton(
+         style: ElevatedButton.styleFrom(
+          shape: RoundedRectangleBorder(
+            side: BorderSide(
+              color: Colors.red,
+              width: 2,
+            )
+          )
+          
+          ),
+          onPressed: (){
+            Navigator.of(context).pop(true);
+          }, child: Text("reset to 30"))
+
+      ],
+      ),
+      )
+    );
+  }
 }
