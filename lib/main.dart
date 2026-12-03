@@ -25,53 +25,18 @@ class CounterPage extends StatefulWidget{
 }
 
 class _CounterPageState extends State<CounterPage>{
-  Color button1_Color = Colors.blue;
-  Color button2_Color = Colors.white;
-  Color button3_Color = Colors.orange;
 
-  Color brd1_color = Colors.black;
-  Color brd2_color = Colors.black;
-  Color brd3_color = Colors.black;
+  Color container_color = Colors.white;
 
   
   int count = 30;
   String statusMsg = "Click to know";
 
 
-void _btn1Change() {
+void container_change() {
   setState(() {
     // 1-liner: generates any random RGB color with full opacity
-    button1_Color = Color(0xFF000000 + Random().nextInt(0xFFFFFF));
-  });
-}
-void _brd1Change() {
-  setState(() {
-    // 1-liner: generates any random RGB color with full opacity
-    brd1_color = Color(0xFF000000 + Random().nextInt(0xFFFFFF));
-  });
-}
-void _btn2Change() {
-  setState(() {
-    // 1-liner: generates any random RGB color with full opacity
-    button2_Color = Color(0xFF000000 + Random().nextInt(0xFFFFFF));
-  });
-}
-void _brd2Change() {
-  setState(() {
-    // 1-liner: generates any random RGB color with full opacity
-    brd2_color = Color(0xFF000000 + Random().nextInt(0xFFFFFF));
-  });
-}
-void _btn3Change() {
-  setState(() {
-    // 1-liner: generates any random RGB color with full opacity
-    button3_Color = Color(0xFF000000 + Random().nextInt(0xFFFFFF));
-  });
-}
-void _brd3Change() {
-  setState(() {
-    // 1-liner: generates any random RGB color with full opacity
-    brd3_color = Color(0xFF000000 + Random().nextInt(0xFFFFFF));
+    container_color = Color(0xFF000000 + Random().nextInt(0xFFFFFF));
   });
 }
   void increment(){
@@ -124,7 +89,7 @@ Widget build(BuildContext context) {
              Container(
         width: 150,
         height: 50,
-        color: Colors.purple,
+        color: container_color,
           child: Text(
             "count: $count",
             style: const TextStyle(fontSize : 30),
@@ -141,14 +106,14 @@ Widget build(BuildContext context) {
       mainAxisSize: MainAxisSize.min,
         children: [  ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: button1_Color,
+              backgroundColor: Colors.amber,
               foregroundColor: Colors.red,
               padding: const EdgeInsets.all(20),
               shape: CircleBorder(
                 eccentricity: 0.0,
               
                 side: BorderSide(
-                  color: brd1_color,
+                  color: Colors.black,
                   width: 2,
                 )
 
@@ -157,8 +122,7 @@ Widget build(BuildContext context) {
 
           onPressed: (){
             increment();
-            _btn1Change();
-            _brd1Change();
+            container_change();
           },
           child: Text("+"),
           ),
@@ -167,20 +131,19 @@ Widget build(BuildContext context) {
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               padding : const EdgeInsets.all(20),
-              backgroundColor: button2_Color,
+              backgroundColor: Colors.amberAccent,
               shape:  CircleBorder(
                 eccentricity: 0.0,
 
                 side: BorderSide(
-                  color: brd2_color,
+                  color: Colors.black,
                   width: 2,
                 )
               ),
             ),
           onPressed:() async{ 
             decrement();
-            _btn2Change();
-            _brd2Change();
+            container_change();
 
             if(count == 0){
               final reset = await Navigator.of(context).push(
@@ -201,7 +164,7 @@ Widget build(BuildContext context) {
             style: ElevatedButton.styleFrom(
               shape: StadiumBorder(
                 side: BorderSide(
-                  color: brd3_color,
+                  color: Colors.black,
                   width: 2,
                 )
               ),
@@ -210,8 +173,7 @@ Widget build(BuildContext context) {
             ),
             onPressed:(){
               incrementBy5();
-              _btn3Change();
-              _brd3Change();
+              container_change();
             },
             child: Text("Incresed by 5"),
           ),
